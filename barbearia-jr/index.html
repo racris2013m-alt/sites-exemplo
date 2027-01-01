@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barbearia JR — Marabá PA</title><meta name="description" content="Barbearia JR em Marabá PA. Estilo, precisão e aquele atendimento que vira rotina.">
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0e0e10;color:#f5f1e8}a{color:inherit}
+.hero{min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.88)),url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1600&q=80') center/cover fixed}
+@media(max-width:700px){.hero{background-attachment:scroll}}
+.badge{color:#2ec4b6;letter-spacing:.25em;text-transform:uppercase;font-size:12px;font-weight:700}
+h1{font-size:clamp(42px,9vw,84px);line-height:.95;margin:10px 0}h1 em{color:#2ec4b6;font-style:normal}
+.lead{font-size:clamp(17px,3vw,22px);max-width:640px;color:#e8e2d4}
+.btn{display:inline-block;background:#2ec4b6;color:#111;font-weight:800;padding:16px 26px;border-radius:999px;text-decoration:none;margin:18px 10px 0 0;transition:transform .2s}.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+section{padding:70px 24px;max-width:1100px;margin:auto}h2{font-size:clamp(30px,6vw,48px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#1a1a1e;border:1px solid #2b2b31;border-top:4px solid #2ec4b6;border-radius:18px;padding:24px}
+.price{color:#2ec4b6;font-size:13px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}.gallery img{width:100%;height:320px;object-fit:cover;border-radius:18px}
+.info{background:#17171b;border-radius:20px;padding:28px;line-height:1.9}
+input,select,textarea{width:100%;padding:15px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;margin:8px 0 16px;font-size:16px}
+button{background:#2ec4b6;border:0;padding:16px 28px;border-radius:999px;font-weight:800;font-size:17px;cursor:pointer;width:100%}
+.reveal{opacity:0;transform:translateY(28px);transition:all .7s ease}.reveal.on{opacity:1;transform:none}
+footer{padding:34px 24px;text-align:center;color:#999;font-size:14px}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;font-weight:800;padding:15px 20px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:9}
+</style></head><body>
+<header class="hero"><div class="badge">Marabá · PA · @barbearia_jr.ofc</div>
+<h1>Barbearia <em>JR</em></h1><p class="lead">Estilo, precisão e aquele atendimento que vira rotina.</p>
+<div><a class="btn" href="#agendar">Agendar pelo WhatsApp</a><a class="btn ghost" href="#servicos">Ver serviços</a></div></header>
+<section id="servicos"><h2 class="reveal">Serviços</h2><div class="grid"><article class="card reveal"><h3>Corte Degradê</h3><p>Transição limpa, sem marca</p><span class="price">preço de exemplo — confirme no WhatsApp</span></article>
+<article class="card reveal"><h3>Barba Terapia</h3><p>Toalha quente e navalha</p><span class="price">preço de exemplo — confirme no WhatsApp</span></article>
+<article class="card reveal"><h3>Pigmentação</h3><p>Correção e definição</p><span class="price">preço de exemplo — confirme no WhatsApp</span></article>
+<article class="card reveal"><h3>Combo JR</h3><p>Corte + barba + sobrancelha</p><span class="price">preço de exemplo — confirme no WhatsApp</span></article></div></section>
+<section><div class="gallery"><img class="reveal" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1200&q=80" alt="Barbearia JR"><img class="reveal" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=1200&q=80" alt="Barbearia JR"></div></section>
+<section><h2 class="reveal">Onde estamos</h2><div class="info reveal">📍 R. Espírito Santo, Marabá - PA<br>🕐 Seg a Sáb 9h–20h<br>📱 WhatsApp (94) 99187-7925<br>📷 Instagram @barbearia_jr.ofc</div></section>
+<section id="agendar"><h2 class="reveal">Agende seu horário</h2>
+<label>Seu nome<input id="nome" placeholder="Como te chamamos?"></label>
+<label>Serviço<select id="serv"><option>Corte Degradê</option><option>Barba Terapia</option><option>Pigmentação</option><option>Combo JR</option></select></label>
+<label>Dia e horário preferido<input id="quando" placeholder="Ex.: sábado às 10h"></label>
+<button onclick="enviar()">Agendar pelo WhatsApp →</button></section>
+<footer>Barbearia JR · Marabá PA<br>Site de exemplo criado para demonstração — preços e horários de exemplo, confirme pelo WhatsApp.</footer>
+<a class="wa" href="https://wa.me/5594991877925" target="_blank">WhatsApp</a>
+<script>
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('on')),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+addEventListener('scroll',()=>{document.querySelector('.hero').style.backgroundPositionY=(scrollY*.35)+'px'});
+function enviar(){const n=nome.value||'cliente',s=serv.value,q=quando.value;
+const msg=`Olá, Barbearia JR! Sou ${n}. Quero: ${s}${q?' — '+q:''}. Pode me passar mais detalhes?`;
+open('https://wa.me/5594991877925?text='+encodeURIComponent(msg),'_blank')}
+</script></body></html>
